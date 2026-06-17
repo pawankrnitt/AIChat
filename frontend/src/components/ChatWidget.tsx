@@ -3,6 +3,13 @@ import { MessageCircle, X, Send } from 'lucide-react';
 import { useChat } from '../hooks/useChat';
 import styles from '../styles/Chat.module.css';
 
+const SUGGESTIONS = [
+  "What is your shipping policy?",
+  "How do I return an item?",
+  "What are your support hours?",
+  "Do you offer free shipping?"
+];
+
 export const ChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
@@ -26,6 +33,11 @@ export const ChatWidget: React.FC = () => {
     
     const text = inputValue;
     setInputValue('');
+    await sendMessage(text);
+  };
+
+  const handleSuggestionClick = async (text: string) => {
+    if (isLoading) return;
     await sendMessage(text);
   };
 
@@ -81,6 +93,19 @@ export const ChatWidget: React.FC = () => {
           </div>
         )}
         <div ref={messagesEndRef} />
+      </div>
+
+      <div className={styles.suggestionsContainer}>
+        {SUGGESTIONS.map((suggestion, index) => (
+          <button 
+            key={index} 
+            className={styles.suggestionChip}
+            onClick={() => handleSuggestionClick(suggestion)}
+            disabled={isLoading}
+          >
+            {suggestion}
+          </button>
+        ))}
       </div>
 
       <form className={styles.inputArea} onSubmit={handleSubmit}>

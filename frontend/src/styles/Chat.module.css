@@ -210,3 +210,42 @@
 .launcher:hover {
   transform: scale(1.05);
 }
+
+.suggestionsContainer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #f9fafb;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border-top: 1px solid #eee;
+}
+
+.suggestionsContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.suggestionChip {
+  background: white;
+  border: 1px solid #e5e7eb;
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  color: #374151;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.suggestionChip:hover:not(:disabled) {
+  border-color: #000;
+  color: #000;
+  background: #f3f4f6;
+}
+
+.suggestionChip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

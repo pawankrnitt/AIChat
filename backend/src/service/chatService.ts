@@ -54,7 +54,12 @@ export class ChatService {
       reply = response.text || reply;
     } catch (error: any) {
       console.error("LLM Error:", error);
-      reply = `Gemini Error: ${error.message || 'Unknown error'}`;
+      
+      if (error?.message?.includes("429") || error?.status === 429 || error?.message?.includes("RESOURCE_EXHAUSTED")) {
+        reply = "I'm receiving too many messages right now. Please wait a minute and try again!";
+      } else {
+        reply = "I'm having a little trouble connecting to my brain right now. Please try again later!";
+      }
     }
 
     await ChatRepo.saveMessage(conversationId, reply, SenderEnum.AI);
